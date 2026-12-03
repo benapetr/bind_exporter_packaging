@@ -1,0 +1,86 @@
+name: Build packages
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  deb:
+    name: ${{ matrix.name }}
+    runs-on: ubuntu-latest
+    container: ${{ matrix.image }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: debian12
+            image: debian:12
+          - name: debian13
+            image: debian:13
+    steps:
+      - name: Install build dependencies
+        run: |
+          apt-get update
+          DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+            build-essential debhelper dpkg-dev git ca-certificates tar gzip
+
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: src/bind_exporter/go.mod
+          cache: false
+
+      - name: Build .deb
+        run: packaging/package-deb.sh
+
+      - name: Inspect package
+        run: |
+          for f in packaging/output/*.deb; do dpkg-deb --info "$f"; dpkg-deb --contents "$f"; done
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bind-exporter-${{ matrix.name }}
+          path: packaging/output/*.deb
+          if-no-files-found: error
+
+  rpm:
+    name: ${{ matrix.name }}
+    runs-on: ubuntu-latest
+    container: ${{ matrix.image }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: el9
+            image: rockylinux/rockylinux:9
+          - name: el10
+            image: rockylinux/rockylinux:10
+    steps:
+      - name: Install build dependencies
+        run: dnf install -y rpm-build systemd-rpm-macros git tar gzip findutils
+
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: src/bind_exporter/go.mod
+          cache: false
+
+      - name: Build .rpm
+        run: packaging/package-rpm.sh
+
+      - name: Inspect package
+        run: |
+          for f in packaging/output/*.rpm; do rpm -qip "$f"; rpm -qlp "$f"; done
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bind-exporter-${{ matrix.name }}
+          path: packaging/output/*.rpm
+          if-no-files-found: error

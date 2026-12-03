@@ -1,0 +1,5 @@
+bind-exporter (0.8.0-1) unstable; urgency=medium
+
+  * Package Prometheus bind_exporter as a systemd service.
+
+ -- Petr Bena <petr@bena.rocks>  Thu, 03 Dec 2026 12:00:00 +0100

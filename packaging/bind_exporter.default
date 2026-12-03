@@ -1,0 +1,7 @@
+# Additional CLI options for bind_exporter
+#
+# Defaults: --web.listen-address=:9119 --bind.stats-url=http://localhost:8053/
+#           --bind.stats-version=json --bind.pid-file=/run/named/named.pid
+# BIND must have a statistics-channels block in named.conf, for example:
+#   statistics-channels { inet 127.0.0.1 port 8053 allow { 127.0.0.1; }; };
+OPTIONS=""

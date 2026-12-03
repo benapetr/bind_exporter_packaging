@@ -1,0 +1,17 @@
+[Unit]
+Description=Prometheus BIND Exporter
+Documentation=https://github.com/prometheus-community/bind_exporter
+After=network-online.target named.service bind9.service
+Wants=network-online.target
+
+[Service]
+User=prometheus
+Environment=OPTIONS=
+EnvironmentFile=-/etc/default/bind_exporter
+EnvironmentFile=-/etc/sysconfig/bind_exporter
+ExecStart=/usr/bin/bind_exporter $OPTIONS
+Restart=on-failure
+RestartSec=5s
+
+[Install]
+WantedBy=multi-user.target

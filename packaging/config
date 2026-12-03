@@ -1,0 +1,7 @@
+#!/bin/bash
+
+APP_NAME="bind-exporter"
+APP_BINARY="bind_exporter"
+APP_VERSION="$(cat "$(cd "$(dirname "${BASH_SOURCE[0]}")/../src/bind_exporter" && pwd)/VERSION")"
+MAINTAINER="Petr Bena <petr@bena.rocks>"
+DESCRIPTION="Prometheus exporter for BIND DNS server metrics"

@@ -1,0 +1,3 @@
+[submodule "src/bind_exporter"]
+	path = src/bind_exporter
+	url = https://github.com/prometheus-community/bind_exporter/

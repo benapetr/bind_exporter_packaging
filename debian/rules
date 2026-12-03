@@ -1,0 +1,28 @@
+#!/usr/bin/make -f
+
+export DEB_BUILD_MAINT_OPTIONS = hardening=+all
+
+include /usr/share/dpkg/pkg-info.mk
+
+GO_LDFLAGS = -s -w -X github.com/prometheus/common/version.Version=$(DEB_VERSION_UPSTREAM) -X github.com/prometheus/common/version.BuildUser=dpkg-buildpackage
+
+%:
+	dh $@
+
+override_dh_auto_configure:
+	:
+
+override_dh_auto_build:
+	mkdir -p debian/build
+	mkdir -p debian/build/gocache debian/build/gomodcache debian/build/gopath
+	cd src/bind_exporter && CGO_ENABLED=0 GOTOOLCHAIN=local GOCACHE=$(CURDIR)/debian/build/gocache GOMODCACHE=$(CURDIR)/debian/build/gomodcache GOPATH=$(CURDIR)/debian/build/gopath go build -trimpath -buildvcs=false -ldflags "$(GO_LDFLAGS)" -o ../../debian/build/bind_exporter .
+
+override_dh_auto_install:
+	:
+
+override_dh_installsystemd:
+	dh_installsystemd --name=bind_exporter
+
+override_dh_clean:
+	rm -rf debian/build
+	dh_clean

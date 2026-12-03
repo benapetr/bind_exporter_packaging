@@ -1,0 +1,17 @@
+Source: bind-exporter
+Section: net
+Priority: optional
+Maintainer: Petr Bena <petr@bena.rocks>
+Build-Depends: debhelper-compat (= 12),
+ golang-any
+Standards-Version: 4.6.2
+Rules-Requires-Root: no
+
+Package: bind-exporter
+Architecture: any
+Depends: ${misc:Depends}, adduser
+Description: Prometheus exporter for BIND DNS server metrics
+ Prometheus BIND Exporter exports metrics from the BIND (named) DNS
+ server statistics channel (XML or JSON API) for consumption by Prometheus.
+ .
+ This package provides the bind_exporter daemon and a systemd service unit.
