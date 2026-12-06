@@ -25,6 +25,11 @@ Packages are collected in `packaging/output/`. Debian builds are tagged with the
 Debian 12, Debian 13, Rocky Linux 9 (el9) and Rocky Linux 10 (el10) containers, using Go from the
 official release matching `src/bind_exporter/go.mod`. Packages are uploaded as workflow artifacts.
 
+Publishing a GitHub release (including a prerelease) also builds all four package variants
+from the release's tagged commit. Once every build succeeds, the `.deb` and `.rpm` files
+(including source RPMs) are attached to that release. Rerunning the workflow replaces
+existing assets with the same filenames. Draft releases do not trigger builds.
+
 ## Updating upstream version
 
 ```sh
