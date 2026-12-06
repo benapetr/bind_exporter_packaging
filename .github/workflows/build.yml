@@ -61,7 +61,11 @@ jobs:
             image: rockylinux/rockylinux:10
     steps:
       - name: Install build dependencies
-        run: dnf install -y rpm-build systemd-rpm-macros git tar gzip findutils
+        run: |
+          dnf install -y rpm-build systemd-rpm-macros git tar gzip findutils
+          # Keep system tools on PATH when setup-go adds its toolchain paths.
+          # The runner may not detect a base PATH in the Rocky container image.
+          printf '%s\n' /usr/local/sbin /usr/local/bin /usr/sbin /usr/bin /sbin /bin >> "$GITHUB_PATH"
 
       - uses: actions/checkout@v4
         with:
